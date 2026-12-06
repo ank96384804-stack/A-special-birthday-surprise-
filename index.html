@@ -202,11 +202,9 @@ function animate(){
  requestAnimationFrame(animate);
 }
 animate();
-</script>
-</body>
-</html>
 
 <div class="gallery">
+
   <div class="photo">
     <img src="https://drive.google.com/thumbnail?id=1blaa8qhz452MGGsMfa8xMPy5NVUcEKOM&sz=w1200" alt="Memory 1">
   </div>
@@ -222,6 +220,22 @@ animate();
   <div class="photo">
     <img src="https://drive.google.com/thumbnail?id=1m4pKqVGKH_VQ9FgPrCgIzy6kZBO4tgCR&sz=w1200" alt="Memory 4">
   </div>
+
 </div>
 
+<audio id="birthdayAudio" src="birthday-voice.mp3" preload="auto"></audio>
 
+<button onclick="playBirthdayAudio()">▶ Play Voice Message</button>
+
+<script>
+function playBirthdayAudio() {
+  const audio = document.getElementById('birthdayAudio');
+  audio.currentTime = 0;
+  audio.play().catch(() => {
+    alert('Please tap play again to hear the voice.');
+  });
+}
+</script>
+
+</body>
+</html>
