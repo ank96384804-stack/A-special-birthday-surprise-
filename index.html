@@ -1,1 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Special Birthday Surprise ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#f5d98b;font-family:Georgia,serif;text-align:center}
+section{min-height:100vh;padding:35px 18px;display:none;flex-direction:column;justify-content:center;align-items:center}
+section.active{display:flex}
+h1{font-size:clamp(30px,7vw,48px);color:#edca78;text-shadow:0 0 18px #b8862b;margin:15px}
+h2{color:#f5d98b}
+p{font-size:17px;line-height:1.8;color:#eee0bd;max-width:650px}
+.card{width:100%;max-width:650px;padding:28px 20px;border:1px solid #b8862b;border-radius:20px;background:#151109;box-shadow:0 0 30px #b8862b22}
+button{background:linear-gradient(135deg,#f5d98b,#b8862b);color:#100d06;border:0;border-radius:30px;padding:14px 26px;font-size:16px;font-weight:bold;margin:15px 5px;cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
+.balloon-area{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin:35px 0}
+.balloon{width:78px;height:100px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff0bd,#d9a63f 45%,#805314);box-shadow:0 0 20px #e5b84d55;cursor:pointer;position:relative;animation:float 2s infinite ease-in-out}
+.balloon:after{content:"";position:absolute;bottom:-8px;left:33px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid #b8862b}
+.balloon:before{content:"";position:absolute;top:98px;left:38px;height:60px;width:2px;background:#c9a65c}
+.balloon.popped{animation:burst .3s forwards;pointer-events:none}
+@keyframes float{50%{transform:translateY(-13px)}}
+@keyframes burst{to{transform:scale(1.8);opacity:0}}
+#popReveal{min-height:55px;color:#ffe4a0;font-size:18px;margin:15px}
+#progress{font-size:18px;color:#d8b765}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:650px;margin:25px auto}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid #c49a42;border-radius:14px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:10}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
 
+<section id="intro" class="active">
+<div class="card">
+<h1>A Little Surprise ❤️</h1>
+<p>Someone special deserves something special...</p>
+<p>Are you ready for your birthday surprise?</p>
+<button onclick="show('balloonSection')">Let's Begin ✨</button>
+</div>
+</section>
+
+<section id="balloonSection">
+<h1>Pop the Balloons 🎈</h1>
+<p>Tap all four golden balloons to unlock your surprise!</p>
+<div class="balloon-area">
+<div class="balloon" data-message="You make ordinary moments special. ❤️"></div>
+<div class="balloon" data-message="May your life always shine with happiness. ✨"></div>
+<div class="balloon" data-message="You deserve all the beautiful things in life. 🌹"></div>
+<div class="balloon" data-message="One last surprise is waiting for you! 🎁"></div>
+</div>
+<div id="progress">Balloons popped: 0 / 4</div>
+<div id="popReveal">Choose a balloon to pop!</div>
+<button id="continue" disabled onclick="show('messageSection')">Unlock Your Surprise 🔒</button>
+</section>
+
+<section id="messageSection">
+<div class="card">
+<h1>A Message For You ❤️</h1>
+<p>Whatever trouble I may have caused you, please forgive me and let it go. I hope you know how much you mean to me. You deserve so much happiness, today and always.</p>
+<p>You are truly special. ❤️</p>
+<button onclick="show('birthdaySection')">Continue ✨</button>
+</div>
+</section>
+
+<section id="birthdaySection">
+<h1>🎂 Happy Birthday! 🎂</h1>
+<h2>Love ❤️</h2>
+<p>May your special day be filled with endless smiles, beautiful memories and lots of happiness!</p>
+<button onclick="playBirthdayAudio()">▶ Play Birthday Voice 🎵</button>
+<audio id="birthdayAudio" src="birthday-voice.mp3" preload="auto"></audio>
+<button onclick="show('gallerySection')">See Our Memories 📸</button>
+</section>
+
+<section id="gallerySection">
+<h1>Beautiful Memories ❤️</h1>
+<p>Some moments deserve to be remembered forever.</p>
+<div class="gallery">
+<img src="https://drive.google.com/thumbnail?id=1blaa8qhz452MGGsMfa8xMPy5NVUcEKOM&sz=w1200" alt="Memory 1">
+<img src="https://drive.google.com/thumbnail?id=1heeBSK6Sjh-oNNwBppDIdMNXc3Cw10T0&sz=w1200" alt="Memory 2">
+<img src="https://drive.google.com/thumbnail?id=1IQGveE4GrVvFi17ZSGtSKUcyBwv2YPYl&sz=w1200" alt="Memory 3">
+<img src="https://drive.google.com/thumbnail?id=1m4pKqVGKH_VQ9FgPrCgIzy6kZBO4tgCR&sz=w1200" alt="Memory 4">
+</div>
+<button onclick="show('giftSection')">One Last Surprise 🎁</button>
+</section>
+
+<section id="giftSection">
+<div class="card">
+<h1>Your Final Surprise 🎁</h1>
+<p>There is something special waiting for you...</p>
+<p>Made with lots of love ❤️</p>
+<button onclick="openGift()">Open Your Gift 💝</button>
+</div>
+</section>
+
+<script>
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+}
+
+/* Balloon POP sound */
+let audioContext;
+function playPopSound(){
+try{
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)return;
+if(!audioContext)audioContext=new AC();
+if(audioContext.state==="suspended")audioContext.resume();
+const now=audioContext.currentTime;
+const buffer=audioContext.createBuffer(1,Math.floor(audioContext.sampleRate*.16),audioContext.sampleRate);
+const data=buffer.getChannelData(0);
+for(let i=0;i<data.length;i++){
+data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,3);
+}
+const noise=audioContext.createBufferSource();
+noise.buffer=buffer;
+const filter=audioContext.createBiquadFilter();
+filter.type="lowpass";
+filter.frequency.setValueAtTime(1800,now);
+filter.frequency.exponentialRampToValueAtTime(250,now+.16);
+const gain=audioContext.createGain();
+gain.gain.setValueAtTime(.9,now);
+gain.gain.exponentialRampToValueAtTime(.001,now+.16);
+noise.connect(filter);
+filter.connect(gain);
+gain.connect(audioContext.destination);
+noise.start();
+noise.stop(now+.16);
+const osc=audioContext.createOscillator();
+const og=audioContext.createGain();
+osc.type="sine";
+osc.frequency.setValueAtTime(180,now);
+osc.frequency.exponentialRampToValueAtTime(55,now+.12);
+og.gain.setValueAtTime(.65,now);
+og.gain.exponentialRampToValueAtTime(.001,now+.12);
+osc.connect(og);
+og.connect(audioContext.destination);
+osc.start();
+osc.stop(now+.13);
+}catch(e){console.log(e);}
+}
+
+/* Balloons */
+const balloons=document.querySelectorAll(".balloon");
+const progress=document.getElementById("progress");
+const popReveal=document.getElementById("popReveal");
+const continueButton=document.getElementById("continue");
+let popped=0;
+balloons.forEach(balloon=>{
+balloon.addEventListener("click",()=>{
+if(balloon.classList.contains("popped"))return;
+playPopSound();
+balloon.classList.add("popped");
+popped++;
+progress.textContent="Balloons popped: "+popped+" / 4";
+popReveal.textContent=balloon.dataset.message;
+confettiBurst();
+if(popped===4){
+popReveal.textContent="All balloons popped! Your surprise is unlocked! ❤️";
+continueButton.disabled=false;
+continueButton.textContent="Unlock Your Surprise ❤️";
+}
+});
+});
+
+/* Birthday voice */
+function playBirthdayAudio(){
+const audio=document.getElementById("birthdayAudio");
+audio.currentTime=0;
+audio.play().catch(()=>alert("Please tap play again to start the birthday voice."));
+}
+
+/* Gift */
+function openGift(){
+window.open("https://drive.google.com/file/d/1d0Zii-gqxN8qoN4aEk39Rv9JMyaMXlaJ/view?usp=drivesdk","_blank");
+}
+
+/* Confetti */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resizeCanvas(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+
+function confettiBurst(){
+for(let i=0;i<65;i++){
+particles.push({
+x:window.innerWidth/2+(Math.random()-.5)*180,
+y:window.innerHeight/2,
+vx:(Math.random()-.5)*9,
+vy:Math.random()*-8-2,
+size:Math.random()*6+3,
+life:100,
+color:["#f5d98b","#d4a343","#ffffff","#ffcf70"][Math.floor(Math.random()*4)]
+});
+}
+}
+function animateConfetti(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles=particles.filter(p=>p.life>0);
+particles.forEach(p=>{
+p.x+=p.vx;
+p.y+=p.vy;
+p.vy+=.13;
+p.life--;
+ctx.fillStyle=p.color;
+ctx.globalAlpha=Math.max(0,p.life/100);
+ctx.fillRect(p.x,p.y,p.size,p.size);
+});
+ctx.globalAlpha=1;
+requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+</script>
+</body>
+</html>
